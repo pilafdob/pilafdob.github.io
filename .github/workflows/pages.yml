@@ -6,7 +6,10 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'scripts/**'
       - '.github/workflows/pages.yml'
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Refresh Ricewash Substack posts
+        run: python3 scripts/update_substack.py --allow-fetch-failure
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site

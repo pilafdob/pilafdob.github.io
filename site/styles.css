@@ -1,4 +1,4 @@
-/* pilafdob.github.io — plain CSS, zero build step.
+/* pilafdob.github.io — plain CSS, zero build step, zero external requests.
    Matches the design language of OWLA Butler, Kurbel and Cablespan. */
 :root {
   color-scheme: light dark;
@@ -190,41 +190,79 @@ nav a:hover { color: var(--text); text-decoration: underline; }
 }
 .links a { color: var(--text); }
 
-/* Writing / Substack */
-.substack-row {
-  display: grid;
-  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
-  gap: 1.25rem 2.5rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  align-items: start;
+/* Writing / Ricewash */
+.section-head {
+  margin-bottom: 1rem;
 }
-.substack-meta {
-  margin: 0.25rem 0 0.85rem;
-  color: var(--quiet);
-  font-size: 0.9rem;
-  line-height: 1.4;
+.section-head h2 {
+  margin-bottom: 0.3rem;
 }
-.substack-note {
-  margin: 0 0 0.75rem;
+.section-sub {
+  margin: 0;
   color: var(--quiet);
   font-size: 0.95rem;
 }
-.substack-embed {
-  width: 100%;
-  max-width: 480px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #ffffff;
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
 }
-.substack-embed iframe {
-  display: block;
-  width: 100%;
-  height: 320px;
-  border: 0;
-  background: #ffffff;
+.post {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: 0.45rem 2.5rem;
+  padding-block: 1.35rem;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.post-date {
+  color: var(--quiet);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2rem;
+}
+.post-title a { text-decoration: none; }
+.post-title a:hover { text-decoration: underline; }
+.post-body p {
+  margin: 0.4rem 0 0;
+  color: var(--quiet);
+  max-width: 62ch;
+}
+.subscribe-bar {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: 0.65rem 2.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.subscribe-label {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+.subscribe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+}
+.subscribe-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--ground);
+  font-weight: 600;
+  text-decoration: none;
+}
+.subscribe-btn:hover {
+  opacity: 0.85;
+  text-decoration: none;
 }
 
 /* FAQ / About */
@@ -271,11 +309,11 @@ footer p { margin: 0; max-width: 62ch; }
 footer nav { column-gap: 1.25rem; }
 
 @media (max-width: 44rem) {
-  .project, .qa > div, .substack-row {
+  .project, .qa > div, .post, .subscribe-bar {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
-  .substack-row { gap: 1.25rem; }
+  .post-date { padding-top: 0; }
   .group { margin-top: 2.75rem; }
   .about { margin-top: 3.5rem; }
 }

@@ -1,4 +1,4 @@
-/* pilafdob.github.io — plain CSS, zero build step, zero external requests.
+/* pilafdob.github.io — plain CSS, zero build step.
    Matches the design language of OWLA Butler, Kurbel and Cablespan. */
 :root {
   color-scheme: light dark;
@@ -107,7 +107,7 @@ a:hover { text-decoration-thickness: 2px; }
   font: 700 1.15rem var(--head);
   text-decoration: none;
 }
-.name img { display: block; border-radius: 8px; }
+.name img { display: block; border-radius: 8px; object-fit: cover; }
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -190,6 +190,43 @@ nav a:hover { color: var(--text); text-decoration: underline; }
 }
 .links a { color: var(--text); }
 
+/* Writing / Substack */
+.substack-row {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.substack-meta {
+  margin: 0.25rem 0 0.85rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.substack-note {
+  margin: 0 0 0.75rem;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+.substack-embed {
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.substack-embed iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  background: #ffffff;
+}
+
 /* FAQ / About */
 .about {
   margin-top: 4.5rem;
@@ -234,10 +271,11 @@ footer p { margin: 0; max-width: 62ch; }
 footer nav { column-gap: 1.25rem; }
 
 @media (max-width: 44rem) {
-  .project, .qa > div {
+  .project, .qa > div, .substack-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
+  .substack-row { gap: 1.25rem; }
   .group { margin-top: 2.75rem; }
   .about { margin-top: 3.5rem; }
 }

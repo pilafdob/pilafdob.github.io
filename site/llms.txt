@@ -1,0 +1,19 @@
+# pilafdob
+
+> Free, open-source macOS apps, Obsidian plugins and local MCP tools by Filip (@pilafdob). Local-first, no accounts, no telemetry, and AI tools ask before acting.
+
+GitHub: https://github.com/pilafdob
+Website: https://pilafdob.github.io/
+
+## Mac apps and AI agent tools
+
+- [Kurbel](https://pilafdob.github.io/kurbel/) ([GitHub](https://github.com/pilafdob/kurbel)): macOS menu bar app and local MCP server (Swift, MIT; optional Blender add-on is GPL-3.0) that lets Claude and other AI agents build Final Cut Pro timelines, edit Motion projects and work in Pixelmator Pro, Logic Pro, Compressor and Blender.
+- [Cablespan](https://pilafdob.github.io/cablespan/) ([GitHub](https://github.com/pilafdob/cablespan)): macOS app and Safari extension (MIT) that lets Claude or Codex work in the Safari you are already signed in to, asking before every click or form entry. Also exposes Safari to Claude Code, ChatGPT and Codex.
+- [apple-calendar-reminders](https://github.com/pilafdob/apple-calendar-reminders): Claude Code plugin and local Swift EventKit MCP server (MIT, macOS 14+) for reading and editing Apple Calendar and Apple Reminders with a native macOS confirmation dialog on every write.
+
+## Obsidian plugins
+
+- [OWLA Butler](https://pilafdob.github.io/owla-butler/) ([GitHub](https://github.com/pilafdob/owla-butler), [Obsidian Directory](https://obsidian.md/plugins?id=owla-butler)): Desktop Obsidian AI assistant sidebar (MIT, macOS and Windows) running on Codex, Claude Code, Gemini (Antigravity), OpenCode, Hermes Agent or Siri AI. Every proposed edit is staged with a diff for Accept or Decline.
+- [Pinup](https://github.com/pilafdob/Pinup): Obsidian plugin (MIT) that adds normal pinning and a top pin-up shelf to Obsidian's File Explorer without changing notes or frontmatter.
+- [Nicons](https://github.com/pilafdob/Nicons): Obsidian plugin to customise icons and colours across files, folders, tabs and tags using bundled Phosphor Icons or custom SVG packs.
+- [Folder and Graphs Plus](https://github.com/pilafdob/folderandgraphs-plus): Obsidian plugin that applies native Graph View group colours, emoji markers and bold labels to Folder2Graph nodes and connecting lines.
